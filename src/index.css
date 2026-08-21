@@ -1,0 +1,695 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CC-* DESIGN TOKEN SYSTEM
+   Nagpur Police Command & Control Center — v2.0
+   Single source of truth for all colors, spacing, and motion.
+   ============================================================ */
+
+:root {
+  /* --- Background Hierarchy (4 levels of depth) --- */
+  --cc-void:      #070810;   /* App root — the deepest void */
+  --cc-base:      #0c0e1a;   /* Page-level content background */
+  --cc-surface:   #10131f;   /* Card / panel surface */
+  --cc-raised:    #161a2a;   /* Elevated elements, inputs */
+  --cc-inset:     #090b14;   /* Inset wells, input backgrounds */
+
+  /* --- Border Weights --- */
+  --cc-border:    #1e2236;   /* Default subtle border */
+  --cc-border-hi: #2d3455;   /* Hover / focused border */
+  --cc-border-lo: #161926;   /* Ultra-quiet separator */
+
+  /* --- Identity Accent — "Live Signal" (cyan-teal) --- */
+  --cc-signal:        #00e5c4;
+  --cc-signal-dim:    #00b89e;
+  --cc-signal-20:     rgba(0, 229, 196, 0.20);
+  --cc-signal-12:     rgba(0, 229, 196, 0.12);
+  --cc-signal-06:     rgba(0, 229, 196, 0.06);
+  --cc-signal-glow:   0 0 16px rgba(0, 229, 196, 0.40);
+  --cc-signal-glow-sm: 0 0 8px rgba(0, 229, 196, 0.30);
+
+  /* --- Emergency / Alert Tier (rose-crimson) --- */
+  --cc-alert:     #ff2d55;
+  --cc-alert-20:  rgba(255, 45, 85, 0.20);
+  --cc-alert-12:  rgba(255, 45, 85, 0.12);
+  --cc-alert-glow: 0 0 18px rgba(255, 45, 85, 0.50);
+
+  /* --- Caution / Warning Tier --- */
+  --cc-warn:      #ffb300;
+  --cc-warn-20:   rgba(255, 179, 0, 0.20);
+  --cc-warn-12:   rgba(255, 179, 0, 0.12);
+
+  /* --- Success / Online Tier --- */
+  --cc-ok:        #22d3a0;
+  --cc-ok-20:     rgba(34, 211, 160, 0.20);
+  --cc-ok-12:     rgba(34, 211, 160, 0.12);
+
+  /* --- Text Hierarchy (4 levels) --- */
+  --cc-text-hi:   #eef0f8;   /* Primary — headings, key values */
+  --cc-text-mid:  #9098b8;   /* Secondary — labels, metadata */
+  --cc-text-lo:   #545c7e;   /* Tertiary — hints, disabled */
+  --cc-text-inv:  #070810;   /* Inverse — on light surfaces */
+
+  /* --- Elevation Shadows --- */
+  --cc-shadow-xs:  0 2px 8px -1px rgba(0,0,0,0.55);
+  --cc-shadow-sm:  0 4px 14px -2px rgba(0,0,0,0.65);
+  --cc-shadow-md:  0 8px 24px -4px rgba(0,0,0,0.75);
+  --cc-shadow-lg:  0 16px 40px -6px rgba(0,0,0,0.85);
+  --cc-shadow-xl:  0 24px 60px -8px rgba(0,0,0,0.90);
+
+  /* --- Motion --- */
+  --cc-ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  --cc-ease-in:   cubic-bezier(0.4, 0, 1, 1);
+  --cc-dur:       200ms;
+  --cc-dur-fast:  120ms;
+
+  /* --- Typography --- */
+  --cc-font-ui:   'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cc-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* ============================================================
+   BASE LAYER
+   ============================================================ */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--cc-font-ui);
+    background-color: var(--cc-void);
+    color: var(--cc-text-hi);
+    line-height: 1.55;
+  }
+
+  .font-mono {
+    font-family: var(--cc-font-mono);
+  }
+
+  ::selection {
+    background-color: var(--cc-signal-20);
+    color: var(--cc-text-hi);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* ============================================================
+   SEMANTIC CARDS & SURFACES
+   ============================================================ */
+
+.cc-card {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: 10px;
+  box-shadow: var(--cc-shadow-sm);
+  transition:
+    border-color var(--cc-dur) var(--cc-ease),
+    box-shadow var(--cc-dur) var(--cc-ease),
+    transform var(--cc-dur) var(--cc-ease);
+}
+
+.cc-card-interactive:hover {
+  border-color: var(--cc-border-hi);
+  transform: translateY(-1px);
+  box-shadow: var(--cc-shadow-md);
+  cursor: pointer;
+}
+
+.cc-card-selected {
+  border-color: var(--cc-signal-dim) !important;
+  box-shadow: var(--cc-shadow-sm), inset 0 0 0 1px var(--cc-signal-12) !important;
+}
+
+.cc-glass {
+  background: rgba(12, 14, 26, 0.94);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--cc-border);
+}
+
+/* ============================================================
+   HUD FRAME TREATMENT
+   Pure CSS corner brackets — no markup changes.
+   Apply .hud-frame to map viewport or modal wrappers.
+   ============================================================ */
+
+.hud-frame {
+  position: relative;
+}
+
+.hud-frame::before,
+.hud-frame::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-color: var(--cc-signal);
+  border-style: solid;
+  opacity: 0.50;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 300ms ease, filter 300ms ease;
+}
+
+.hud-frame::before {
+  top: 0; left: 0;
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 3px;
+}
+
+.hud-frame::after {
+  bottom: 0; right: 0;
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: 3px;
+}
+
+.hud-frame:hover::before,
+.hud-frame:hover::after {
+  opacity: 0.85;
+  filter: drop-shadow(0 0 5px var(--cc-signal));
+}
+
+/* ============================================================
+   STATUS CHIPS
+   Two-tier system: quiet telemetry vs. saturated alert
+   ============================================================ */
+
+.cc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  background: var(--cc-inset);
+  border: 1px solid var(--cc-border);
+  border-radius: 6px;
+  font-family: var(--cc-font-mono);
+  font-size: 11px;
+  color: var(--cc-text-lo);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  transition: border-color var(--cc-dur) ease, color var(--cc-dur) ease;
+  cursor: default;
+}
+
+.cc-chip:hover {
+  border-color: var(--cc-border-hi);
+  color: var(--cc-text-mid);
+}
+
+.cc-chip-signal {
+  background: var(--cc-signal-06);
+  border-color: rgba(0, 229, 196, 0.22);
+  color: var(--cc-signal);
+}
+
+.cc-chip-alert {
+  background: var(--cc-alert-12);
+  border-color: rgba(255, 45, 85, 0.38);
+  color: var(--cc-alert);
+}
+
+.cc-chip-warn {
+  background: var(--cc-warn-12);
+  border-color: rgba(255, 179, 0, 0.32);
+  color: var(--cc-warn);
+}
+
+.cc-chip-ok {
+  background: var(--cc-ok-12);
+  border-color: rgba(34, 211, 160, 0.28);
+  color: var(--cc-ok);
+}
+
+/* ============================================================
+   BADGE VARIANTS (for status labels inline with content)
+   ============================================================ */
+
+.cc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-family: var(--cc-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+.cc-badge-active {
+  background: var(--cc-alert-12);
+  border-color: rgba(255, 45, 85, 0.35);
+  color: var(--cc-alert);
+  animation: cc-badge-pulse 1.8s ease-in-out infinite;
+}
+
+.cc-badge-dispatched {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.30);
+  color: #38bdf8;
+}
+
+.cc-badge-resolved {
+  background: var(--cc-ok-12);
+  border-color: rgba(34, 211, 160, 0.30);
+  color: var(--cc-ok);
+}
+
+.cc-badge-dismissed {
+  background: rgba(100, 116, 139, 0.12);
+  border-color: rgba(100, 116, 139, 0.25);
+  color: #64748b;
+}
+
+.cc-badge-acknowledged {
+  background: var(--cc-warn-12);
+  border-color: rgba(255, 179, 0, 0.30);
+  color: var(--cc-warn);
+}
+
+/* ============================================================
+   INPUT SYSTEM
+   ============================================================ */
+
+.cc-input {
+  background: var(--cc-inset);
+  border: 1px solid var(--cc-border);
+  border-radius: 8px;
+  color: var(--cc-text-hi);
+  font-family: var(--cc-font-ui);
+  font-size: 13px;
+  padding: 8px 12px;
+  transition: border-color var(--cc-dur) ease, box-shadow var(--cc-dur) ease;
+  outline: none;
+  width: 100%;
+}
+
+.cc-input::placeholder {
+  color: var(--cc-text-lo);
+}
+
+.cc-input:focus {
+  border-color: var(--cc-signal-dim);
+  box-shadow: 0 0 0 3px var(--cc-signal-06);
+}
+
+/* ============================================================
+   BUTTON SYSTEM
+   ============================================================ */
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-family: var(--cc-font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background var(--cc-dur-fast) ease,
+    box-shadow var(--cc-dur-fast) ease,
+    transform var(--cc-dur-fast) ease,
+    border-color var(--cc-dur-fast) ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.cc-btn:active { transform: scale(0.97); }
+
+.cc-btn-primary {
+  background: var(--cc-signal);
+  color: var(--cc-text-inv);
+  border-color: var(--cc-signal);
+  box-shadow: var(--cc-signal-glow-sm);
+}
+.cc-btn-primary:hover {
+  background: #00d4b4;
+  box-shadow: var(--cc-signal-glow);
+}
+
+.cc-btn-danger {
+  background: var(--cc-alert);
+  color: #fff;
+  border-color: var(--cc-alert);
+  box-shadow: 0 0 8px rgba(255,45,85,0.30);
+}
+.cc-btn-danger:hover {
+  background: #ff4568;
+  box-shadow: var(--cc-alert-glow);
+}
+
+.cc-btn-ghost {
+  background: var(--cc-raised);
+  color: var(--cc-text-mid);
+  border-color: var(--cc-border);
+}
+.cc-btn-ghost:hover {
+  background: var(--cc-surface);
+  color: var(--cc-text-hi);
+  border-color: var(--cc-border-hi);
+}
+
+.cc-btn-warn {
+  background: var(--cc-warn);
+  color: var(--cc-text-inv);
+  border-color: var(--cc-warn);
+}
+.cc-btn-warn:hover {
+  background: #ffc41a;
+}
+
+/* ============================================================
+   SECTION PANELS — used for page-level content panels
+   ============================================================ */
+
+.cc-panel {
+  background: var(--cc-base);
+  min-height: calc(100vh - 56px); /* subtract header height */
+}
+
+.cc-section {
+  padding: 20px 24px;
+}
+
+.cc-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--cc-border-lo);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ============================================================
+   TACTICAL GRID BACKGROUND
+   BUG FIX: The ::before pseudo-element has been REMOVED.
+   Previously, it had `position:absolute; inset:0; z-index:0`
+   with a dark radial-gradient overlay that dimmed all child
+   content. Only the background-image grid lines remain.
+   ============================================================ */
+
+.tactical-grid-bg {
+  background-image:
+    linear-gradient(rgba(30, 34, 54, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 34, 54, 0.45) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: local;
+}
+
+/* ============================================================
+   LEFT NAV RAIL ACTIVE INDICATOR
+   ============================================================ */
+
+.nav-item-active {
+  background: var(--cc-signal-06);
+  color: var(--cc-signal);
+  border: 1px solid rgba(0, 229, 196, 0.20);
+  box-shadow: inset 3px 0 0 var(--cc-signal);
+}
+
+.nav-item-inactive {
+  color: var(--cc-text-lo);
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.nav-item-inactive:hover {
+  color: var(--cc-text-hi);
+  background: var(--cc-surface);
+}
+
+/* ============================================================
+   DIVIDERS & SEPARATORS
+   ============================================================ */
+
+.cc-divider {
+  height: 1px;
+  background: var(--cc-border-lo);
+}
+
+/* ============================================================
+   SCROLLBAR OVERRIDES
+   ============================================================ */
+
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--cc-void); }
+::-webkit-scrollbar-thumb { background: var(--cc-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--cc-border-hi); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ============================================================
+   LEGACY ALIASES — backward-compat with existing component JSX
+   These map old class names → new token system values.
+   ============================================================ */
+
+.tactical-card {
+  background: var(--cc-surface);
+  border: 1px solid var(--cc-border);
+  border-radius: 10px;
+  box-shadow: var(--cc-shadow-sm);
+  transition: all var(--cc-dur) var(--cc-ease);
+}
+
+.tactical-card-hover {
+  transition: all var(--cc-dur) var(--cc-ease);
+}
+
+.tactical-card-hover:hover {
+  border-color: var(--cc-border-hi);
+  transform: translateY(-1px);
+  box-shadow: var(--cc-shadow-md);
+}
+
+.glass-panel {
+  background: rgba(12, 14, 26, 0.93);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--cc-border);
+}
+
+/* ============================================================
+   KEYFRAMES
+   All original keyframes preserved + new command-center ones.
+   ============================================================ */
+
+/* --- Existing: preserved exactly --- */
+
+@keyframes radar-sweep {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.6); opacity: 0.9; }
+  50%  { opacity: 0.6; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes emergency-flash {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 45, 85, 0.70);
+    border-color: var(--cc-alert);
+  }
+  50% {
+    box-shadow: 0 0 28px 8px rgba(255, 45, 85, 0.28);
+    border-color: rgba(255, 100, 130, 0.90);
+  }
+}
+
+@keyframes car-siren-red-strobe {
+  0%, 100% { opacity: 0.2; transform: scale(0.85); box-shadow: 0 0 0px rgba(255,45,85,0); }
+  50%       { opacity: 1;   transform: scale(1.4);  box-shadow: 0 0 14px rgba(255,45,85,0.9); }
+}
+
+@keyframes car-siren-blue-strobe {
+  0%, 100% { opacity: 1;   transform: scale(1.4);  box-shadow: 0 0 14px rgba(0,229,196,0.9); }
+  50%       { opacity: 0.2; transform: scale(0.85); box-shadow: 0 0 0px rgba(0,229,196,0); }
+}
+
+@keyframes headlight-beam-glow {
+  0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 3px #fef08a); }
+  50%       { opacity: 0.85; filter: drop-shadow(0 0 10px #fef08a); }
+}
+
+@keyframes car-shadow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 0.85; transform: scale(1.06); }
+}
+
+/* --- New command-center animations --- */
+
+@keyframes cc-signal-breathe {
+  0%, 100% { opacity: 1;    box-shadow: 0 0 0 0 var(--cc-signal-20); }
+  50%       { opacity: 0.65; box-shadow: 0 0 0 5px transparent; }
+}
+
+@keyframes cc-logo-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,196,0.35), 0 0 14px rgba(0,229,196,0.15); }
+  50%       { box-shadow: 0 0 0 4px rgba(0,229,196,0.10), 0 0 22px rgba(0,229,196,0.28); }
+}
+
+@keyframes cc-scan-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.22; }
+}
+
+@keyframes cc-sos-beacon {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255,45,85,0.55);
+    border-color: var(--cc-alert);
+  }
+  60% {
+    box-shadow: 0 0 0 6px rgba(255,45,85,0);
+    border-color: rgba(255,100,130,1);
+  }
+}
+
+@keyframes cc-badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,45,85,0); }
+  60%       { box-shadow: 0 0 0 4px rgba(255,45,85,0.18); }
+}
+
+@keyframes hud-corner-pulse {
+  0%, 100% { opacity: 0.40; filter: none; }
+  50%       { opacity: 0.85; filter: drop-shadow(0 0 5px var(--cc-signal)); }
+}
+
+@keyframes cc-row-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cc-slide-in-right {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes cc-fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   ANIMATION UTILITY CLASSES
+   ============================================================ */
+
+.animate-radar          { animation: radar-sweep 4s linear infinite; }
+.animate-pulse-ring     { animation: pulse-ring 2s cubic-bezier(0.215,0.61,0.355,1) infinite; }
+.emergency-beacon       { animation: cc-sos-beacon 1.4s ease-in-out infinite; }
+.animate-signal-breathe { animation: cc-signal-breathe 2.8s ease-in-out infinite; }
+.animate-logo-ring      { animation: cc-logo-ring 3s ease-in-out infinite; }
+.animate-scan-dot       { animation: cc-scan-dot 1.6s ease-in-out infinite; }
+.animate-hud-corners    { animation: hud-corner-pulse 3.5s ease-in-out infinite; }
+.animate-row-enter      { animation: cc-row-enter 0.25s var(--cc-ease) both; }
+.animate-slide-right    { animation: cc-slide-in-right 0.25s var(--cc-ease) both; }
+.animate-fade-up        { animation: cc-fade-up 0.30s var(--cc-ease) both; }
+
+.animate-siren-red      { animation: car-siren-red-strobe 0.4s ease-in-out infinite; }
+.animate-siren-blue     { animation: car-siren-blue-strobe 0.4s ease-in-out infinite; }
+.animate-headlight-beam { animation: headlight-beam-glow 1.2s ease-in-out infinite; }
+.animate-car-shadow     { animation: car-shadow-pulse 1.5s ease-in-out infinite; }
+
+/* ============================================================
+   LEAFLET MAP OVERRIDES — Token-driven
+   ============================================================ */
+
+.leaflet-container {
+  background: var(--cc-void) !important;
+  font-family: var(--cc-font-ui) !important;
+}
+
+.leaflet-tooltip.google-style-tooltip {
+  background: var(--cc-surface) !important;
+  color: var(--cc-text-hi) !important;
+  border: 1px solid var(--cc-border) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--cc-shadow-md) !important;
+  padding: 6px 10px !important;
+}
+
+.leaflet-tooltip-top.google-style-tooltip::before {
+  border-top-color: var(--cc-surface) !important;
+}
+
+.leaflet-tooltip-bottom.google-style-tooltip::before {
+  border-bottom-color: var(--cc-surface) !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: var(--cc-surface) !important;
+  color: var(--cc-text-hi) !important;
+  border: 1px solid var(--cc-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--cc-shadow-lg) !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--cc-surface) !important;
+  border: 1px solid var(--cc-border) !important;
+}
+
+.leaflet-marker-icon.animated-car-marker {
+  transition:
+    transform 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+    left 0.5s linear,
+    top 0.5s linear !important;
+  will-change: transform, left, top;
+}
+
+/* ============================================================
+   RECHARTS OVERRIDES — Align with token palette
+   ============================================================ */
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--cc-border-lo) !important;
+}
+
+.recharts-text {
+  fill: var(--cc-text-lo) !important;
+  font-family: var(--cc-font-mono) !important;
+  font-size: 11px !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--cc-surface) !important;
+  border: 1px solid var(--cc-border) !important;
+  border-radius: 8px !important;
+}
+
+/* ============================================================
+   MISC UTILITIES
+   ============================================================ */
+
+.text-cc-signal  { color: var(--cc-signal); }
+.text-cc-alert   { color: var(--cc-alert); }
+.text-cc-warn    { color: var(--cc-warn); }
+.text-cc-ok      { color: var(--cc-ok); }
+.text-cc-hi      { color: var(--cc-text-hi); }
+.text-cc-mid     { color: var(--cc-text-mid); }
+.text-cc-lo      { color: var(--cc-text-lo); }
+
+.bg-cc-surface   { background: var(--cc-surface); }
+.bg-cc-raised    { background: var(--cc-raised); }
+.bg-cc-inset     { background: var(--cc-inset); }
+
+.border-cc       { border-color: var(--cc-border); }
+.border-cc-hi    { border-color: var(--cc-border-hi); }
+.border-cc-signal { border-color: var(--cc-signal); }
+.border-cc-alert  { border-color: var(--cc-alert); }

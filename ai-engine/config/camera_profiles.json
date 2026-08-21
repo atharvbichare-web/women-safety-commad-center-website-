@@ -1,0 +1,92 @@
+[
+  {
+    "id": "CAM-SIT-12",
+    "label": "Sitabuldi Metro Gate & Interchange",
+    "zoneId": "zone-sitabuldi",
+    "latitude": 21.1462,
+    "longitude": 79.0845,
+    "fps": 15,
+    "resolution": [1280, 720],
+    "source": "rtsp://cctv.nagpurpolice.gov.in/sitabuldi/cam12",
+    "homography": [
+      [0.0125, -0.0031, -4.2],
+      [0.0004, 0.0182, -8.6],
+      [0.00001, 0.00003, 1.0]
+    ]
+  },
+  {
+    "id": "CAM-LKS-04",
+    "label": "Laxmi Nagar Square & Coaching Corridor",
+    "zoneId": "zone-laxminagar",
+    "latitude": 21.1215,
+    "longitude": 79.0682,
+    "fps": 15,
+    "resolution": [1280, 720],
+    "source": "rtsp://cctv.nagpurpolice.gov.in/laxminagar/cam04",
+    "homography": [
+      [0.0118, -0.0028, -3.8],
+      [0.0003, 0.0175, -7.9],
+      [0.00001, 0.00002, 1.0]
+    ]
+  },
+  {
+    "id": "CAM-CIV-01",
+    "label": "Civil Lines High Court & VIP Road",
+    "zoneId": "zone-civillines",
+    "latitude": 21.1558,
+    "longitude": 79.0712,
+    "fps": 15,
+    "resolution": [1280, 720],
+    "source": "rtsp://cctv.nagpurpolice.gov.in/civillines/cam01",
+    "homography": [
+      [0.0130, -0.0030, -4.5],
+      [0.0005, 0.0190, -9.0],
+      [0.00001, 0.00003, 1.0]
+    ]
+  },
+  {
+    "id": "CAM-MAN-08",
+    "label": "Manish Nagar Railway Underpass",
+    "zoneId": "zone-manishnagar",
+    "latitude": 21.0965,
+    "longitude": 79.0825,
+    "fps": 15,
+    "resolution": [1280, 720],
+    "source": "rtsp://cctv.nagpurpolice.gov.in/manishnagar/cam08",
+    "homography": [
+      [0.0110, -0.0025, -3.2],
+      [0.0003, 0.0160, -7.2],
+      [0.00001, 0.00002, 1.0]
+    ]
+  },
+  {
+    "id": "CAM-ITP-03",
+    "label": "IT Park & Gayatri Nagar Tech Corridor",
+    "zoneId": "zone-itpark",
+    "latitude": 21.1255,
+    "longitude": 79.0520,
+    "fps": 15,
+    "resolution": [1280, 720],
+    "source": "rtsp://cctv.nagpurpolice.gov.in/itpark/cam03",
+    "homography": [
+      [0.0122, -0.0029, -4.0],
+      [0.0004, 0.0180, -8.2],
+      [0.00001, 0.00003, 1.0]
+    ]
+  },
+  {
+    "id": "CAM-DHM-06",
+    "label": "Dharampeth Children Traffic Park Road",
+    "zoneId": "zone-dharampeth",
+    "latitude": 21.1410,
+    "longitude": 79.0590,
+    "fps": 15,
+    "resolution": [1280, 720],
+    "source": "rtsp://cctv.nagpurpolice.gov.in/dharampeth/cam06",
+    "homography": [
+      [0.0115, -0.0026, -3.6],
+      [0.0004, 0.0170, -7.8],
+      [0.00001, 0.00002, 1.0]
+    ]
+  }
+]

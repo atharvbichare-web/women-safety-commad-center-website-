@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "sos_alert": {
+      "title": "SosAlert",
+      "description": "Real-time emergency safety SOS alert with location, user name, and media stream",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Full name of the user/citizen triggering the alert"
+        },
+        "location": {
+          "type": "object",
+          "description": "Geographical coordinates of the incident",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" }
+          }
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate"
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate"
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "URL to the uploaded incident photo or live video recording"
+        },
+        "mediaType": {
+          "type": "string",
+          "description": "Type of media file: 'image' or 'video'"
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "ISO timestamp or date string of the emergency event"
+        },
+        "createdAtIso": {
+          "type": "string",
+          "description": "ISO timestamp string for sorting and querying emergency events"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number of caller"
+        },
+        "emergencyType": {
+          "type": "string",
+          "description": "Category of emergency"
+        },
+        "address": {
+          "type": "string",
+          "description": "Address or landmark"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status: ACTIVE, ACKNOWLEDGED, DISPATCHED, RESOLVED"
+        },
+        "batteryLevel": {
+          "type": "number",
+          "description": "Phone battery percentage"
+        }
+      },
+      "required": ["name", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/sos_alerts/{alertId}": {
+      "entity": "sos_alert",
+      "description": "Collection of real-time safety SOS alerts"
+    }
+  }
+}

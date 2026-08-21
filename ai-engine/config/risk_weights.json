@@ -1,0 +1,26 @@
+{
+  "day": {
+    "stalking": 0.35,
+    "vehicle": 0.30,
+    "encirclement": 0.50,
+    "blocking": 0.55,
+    "distress": 0.70,
+    "isolation_multiplier": 1.10
+  },
+  "night": {
+    "stalking": 0.45,
+    "vehicle": 0.40,
+    "encirclement": 0.60,
+    "blocking": 0.65,
+    "distress": 0.80,
+    "isolation_multiplier": 1.45
+  },
+  "half_life_seconds": 180,
+  "thresholds": {
+    "green_max": 34,
+    "yellow_max": 64,
+    "orange_max": 79,
+    "red_min": 80
+  },
+  "cooldown_seconds": 60
+}
